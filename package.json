@@ -1,0 +1,18 @@
+{
+  "name": "self-sell",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm --workspace @selfsell/backend run dev\" \"npm --workspace @selfsell/frontend run dev\"",
+    "dev:backend": "npm --workspace @selfsell/backend run dev",
+    "dev:frontend": "npm --workspace @selfsell/frontend run dev",
+    "build": "npm --workspace @selfsell/backend run build && npm --workspace @selfsell/frontend run build",
+    "lint": "npm --workspace @selfsell/backend run lint && npm --workspace @selfsell/frontend run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
